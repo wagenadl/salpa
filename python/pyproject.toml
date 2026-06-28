@@ -10,13 +10,27 @@ authors = [
   { name="Daniel A. Wagenaar", email="daw@caltech.edu" },
 ]
 description = "Artifact removal for multichannel electrophysiology"
+license = "GPL-3.0-or-later"
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy"
+]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: C++",
     "Operating System :: POSIX :: Linux",
     "Operating System :: Microsoft :: Windows"
+]
+[tool.setuptools]
+packages = ["salpa"]
+
+[tool.cibuildwheel]
+skip = [
+    "*arm64",
+    "*win32",
+    "*i686",
+    "*musllinux*"
 ]
 
 [project.urls]
